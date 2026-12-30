@@ -8,280 +8,120 @@
       name="description"
       content="Резюме: технічна підтримка, Linux, Python і власний сервіс на VPS."
     />
+    <meta name="theme-color" content="#111112" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;600&family=Russo+One&display=swap"
     />
-
-    <style>
-      /* Кольори сторінки. Зміни тут, і вони зміняться всюди */
-      :root {
-        --bg: #e9eeec;
-        --text: #1c2b38;
-        --muted: #4a5d6b;
-        --line: #b9c6c6;
-        --link: #0a5480;
-        --wall: #6f8799;
-        --window: #ffc845;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font:
-          17px/1.6 Geologica,
-          system-ui,
-          sans-serif;
-      }
-
-      .page {
-        max-width: 1040px;
-        margin: auto;
-        padding: 48px 24px 72px;
-      }
-
-      h1,
-      h2,
-      h3,
-      p,
-      ul {
-        margin: 0;
-      }
-      h1 {
-        font-size: clamp(38px, 6vw, 62px);
-        line-height: 1.05;
-        font-weight: 800;
-      }
-      h2 {
-        font-size: 24px;
-        line-height: 1.25;
-        font-weight: 800;
-      }
-      h3 {
-        font-size: 19px;
-        line-height: 1.35;
-        font-weight: 600;
-      }
-
-      a {
-        color: var(--link);
-        text-underline-offset: 3px;
-      }
-      a:focus-visible,
-      button:focus-visible {
-        outline: 3px solid var(--link);
-        outline-offset: 3px;
-      }
-
-      /* Жовтим позначено заглушки. Коли заповниш усе, видали цей рядок і теги <mark> */
-      mark {
-        background: #ffe08a;
-        color: inherit;
-        padding: 0 4px;
-      }
-
-      /* Верх сторінки: текст ліворуч, будинок праворуч */
-      .top {
-        display: grid;
-        grid-template-columns: 1fr 400px;
-        gap: 48px;
-        align-items: center;
-        padding-bottom: 56px;
-      }
-      .intro {
-        display: grid;
-        gap: 18px;
-      }
-      .role {
-        font-size: 22px;
-        line-height: 1.35;
-      }
-      .contacts {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px 22px;
-        padding: 0;
-        list-style: none;
-      }
-
-      /* Будинок: 50 вікон, як 50 користувачів бота */
-      .house {
-        display: grid;
-        gap: 12px;
-      }
-      .house svg {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-      .house .glass {
-        fill: var(--window);
-        transition: fill 0.25s;
-      }
-      .house.dark .glass {
-        fill: #33475a;
-      }
-      .bot {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-      }
-      button {
-        font: inherit;
-        font-weight: 600;
-        min-height: 44px;
-        padding: 8px 16px;
-        border: 0;
-        border-radius: 4px;
-        background: var(--text);
-        color: #fff;
-        cursor: pointer;
-      }
-
-      /* Розділи: назва ліворуч, вміст праворуч */
-      section {
-        display: grid;
-        grid-template-columns: 220px 1fr;
-        gap: 32px;
-        padding: 36px 0;
-        border-top: 1px solid var(--line);
-      }
-      .content {
-        display: grid;
-        gap: 28px;
-        max-width: 68ch;
-      }
-      .item {
-        display: grid;
-        gap: 8px;
-      }
-      .item ul {
-        padding-left: 20px;
-      }
-      .muted {
-        color: var(--muted);
-      }
-
-      /* Телефон: усе в одну колонку */
-      @media (max-width: 800px) {
-        .page {
-          padding-top: 32px;
-        }
-        .top,
-        section {
-          grid-template-columns: 1fr;
-        }
-        .top {
-          gap: 32px;
-          padding-bottom: 40px;
-        }
-        section {
-          gap: 16px;
-          padding: 28px 0;
-        }
-      }
-
-      /* Друк або збереження в PDF: без будинку */
-      @media print {
-        body {
-          background: #fff;
-          font-size: 11pt;
-        }
-        .page {
-          padding: 0;
-        }
-        .house {
-          display: none;
-        }
-        .top {
-          grid-template-columns: 1fr;
-          padding-bottom: 16px;
-        }
-        section {
-          grid-template-columns: 130px 1fr;
-          padding: 12px 0;
-        }
-        .item {
-          break-inside: avoid;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
   </head>
 
   <body>
     <div class="page">
-      <header class="top">
-        <div class="intro">
-          <h1>Дмитро Чепіжний</h1>
-          <p class="role">
-            Працюю в техпідтримці, вчуся на DevOps і тримаю власний сервер.
-          </p>
-          <p>
-            Мій Telegram-бот повідомляє близько 50 мешканцям гуртожитку, коли
-            зникає і з'являється світло.
-          </p>
-          <ul class="contacts">
-            <li><a href="mailto:dimahett@gmail.com">Пошта</a></li>
-            <li><a href="https://t.me/Dimaonim">Telegram</a></li>
-            <li><a href="https://github.com/nexxuya">GitHub</a></li>
-          </ul>
-        </div>
-
-        <div class="house" id="house">
-          <svg
-            viewBox="0 0 400 250"
-            role="img"
-            aria-label="Гуртожиток із п'ятдесятьма вікнами"
-          >
-            <defs>
-              <!-- Одне вікно, яке повторюється 10 разів у ширину і 5 у висоту -->
-              <pattern
-                id="window"
-                width="40"
-                height="50"
-                patternUnits="userSpaceOnUse"
-              >
-                <rect width="40" height="50" fill="#6f8799" />
-                <rect class="glass" x="9" y="10" width="22" height="28" />
-                <path d="M20 10v28M9 20h22" stroke="#e9eeec" stroke-width="2" />
-                <rect x="7" y="38" width="26" height="3" fill="#e9eeec" />
-              </pattern>
-            </defs>
-            <rect width="400" height="250" fill="url(#window)" />
-          </svg>
-          <div class="bot">
-            <span id="message" role="status">💡 Світло є</span>
-            <button id="power">Вимкнути світло</button>
-          </div>
-        </div>
+      <header class="bar">
+        <a class="logo" href="#top">nexxuya</a>
+        <nav aria-label="Розділи сторінки">
+          <a href="#projects">Проєкти</a>
+          <a href="#experience">Досвід</a>
+          <a href="#skills">Навички</a>
+          <a href="#education">Освіта</a>
+          <a href="#contacts">Контакти</a>
+        </nav>
       </header>
 
-      <main>
-        <section>
-          <h2>Проєкти</h2>
-          <div class="content">
-            <article class="item">
-              <h3>Бот, який стежить за світлом</h3>
-              <p>
-                Пінгує домашній роутер і пише підписникам, коли світло зникає та
-                повертається. Рахує статистику відключень. Розробляю разом із
-                другом.
-              </p>
-              <ul>
-                <li>Python, aiogram 3, SQLite</li>
-                <li>Працює цілодобово на VPS як служба systemd</li>
-                <li>Код у Git, зміни додаємо через GitHub</li>
-              </ul>
-              <p><a href="https://t.me/PowerAtHome_bot">Посилання на бота</a></p>
-            </article>
+      <main id="top">
+        <section class="hero">
+          <!-- Скляна куля. Малюється у script.js, а без WebGL лишається градієнт із CSS -->
+          <div class="orb" aria-hidden="true"><canvas id="orb"></canvas></div>
 
-            <article class="item">
+          <div class="intro">
+            <h1>Дмитро Чепіжний</h1>
+            <p class="lead">
+              Працюю в техпідтримці, вчуся на DevOps і тримаю власний сервер.
+            </p>
+            <a class="button" href="#contacts">Зв'язатися</a>
+          </div>
+
+          <div class="wanted">
+            <h2>Шукаю роботу: Junior DevOps або системний адміністратор</h2>
+            <p>Київ, офіс або віддалено</p>
+            <a class="arrow" href="https://github.com/nexxuya">GitHub</a>
+          </div>
+        </section>
+
+        <ul class="pills" aria-label="Основні технології">
+          <li>Linux</li>
+          <li>Python</li>
+          <li>systemd</li>
+          <li>SQLite</li>
+          <li>Git</li>
+        </ul>
+
+        <!-- Головний проєкт -->
+        <section class="feature" id="projects">
+          <div class="house">
+            <svg
+              viewBox="0 0 400 250"
+              role="img"
+              aria-label="Гуртожиток із п'ятдесятьма вікнами"
+            >
+              <defs>
+                <!-- Одне вікно, яке повторюється 10 разів у ширину і 5 у висоту -->
+                <pattern
+                  id="window"
+                  width="40"
+                  height="50"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect class="wall" width="40" height="50" />
+                  <rect class="glass" x="9" y="10" width="22" height="28" />
+                  <path class="frame" d="M20 10v28M9 20h22" />
+                </pattern>
+              </defs>
+              <rect width="400" height="250" fill="url(#window)" />
+            </svg>
+            <div class="bot">
+              <span id="message" role="status">💡 Світло є</span>
+              <button class="button" id="power" type="button">
+                Вимкнути світло
+              </button>
+            </div>
+          </div>
+
+          <div class="story">
+            <h2>Бот, який стежить за світлом</h2>
+            <p>
+              Пінгує домашній роутер і пише мешканцям гуртожитку в Telegram,
+              коли світло зникає та повертається. Рахує статистику відключень.
+              Розробляю разом із другом.
+            </p>
+            <ul>
+              <li>Python, aiogram 3, SQLite</li>
+              <li>Працює на VPS як служба systemd</li>
+              <li>Код у Git, зміни додаємо через GitHub</li>
+            </ul>
+            <a class="arrow" href="https://t.me/PowerAtHome_bot">Відкрити бота</a>
+          </div>
+
+          <dl class="stats">
+            <div>
+              <dt>мешканців отримують сповіщення</dt>
+              <dd><span>≈</span>50</dd>
+            </div>
+            <div>
+              <dt>бот працює цілодобово</dt>
+              <dd>24<span>/7</span></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="block">
+          <h2>Інші проєкти</h2>
+          <div class="cols two">
+            <article>
               <h3>Власний VPS</h3>
               <p>Налаштував і захистив сервер на Linux з нуля.</p>
               <ul>
@@ -293,8 +133,7 @@
                 <li>Перевірка спроб входу за системним журналом</li>
               </ul>
             </article>
-
-            <article class="item">
+            <article>
               <h3>Текстова RPG у Telegram</h3>
               <p>
                 Гра-бот на Python. У розробці: далі база PostgreSQL і запуск у
@@ -304,15 +143,17 @@
           </div>
         </section>
 
-        <section>
+        <section class="block" id="experience">
           <h2>Досвід</h2>
-          <div class="content">
-            <article class="item">
+          <div class="cols two">
+            <div>
               <h3>Спеціаліст технічної підтримки</h3>
-              <p class="muted">
-                ТОВ "МАССМАРТ", мережа магазинів "Біле Сухе", з
-                лютого 2026 року дотепер
+              <p>
+                ТОВ "МАССМАРТ", мережа магазинів "Біле Сухе", з лютого 2026 року
+                дотепер
               </p>
+            </div>
+            <div>
               <ul>
                 <li>
                   Допомагаю працівникам магазинів віддалено: відеозв'язок і
@@ -323,86 +164,75 @@
                   Виїжджаю в магазини ремонтувати каси, принтери та іншу техніку
                 </li>
               </ul>
-            </article>
+            </div>
           </div>
         </section>
 
-        <section>
+        <section class="block" id="skills">
           <h2>Навички</h2>
-          <div class="content">
-            <div class="item">
+          <div class="cols three">
+            <div>
               <h3>Використовую у проєктах</h3>
               <p>
                 Linux (Ubuntu Server), SSH, ufw, fail2ban, systemd, Git і
                 GitHub, Python, aiogram, SQLite
               </p>
             </div>
-            <div class="item">
+            <div>
               <h3>Вивчаю зараз</h3>
               <p>
                 Bash, PostgreSQL, HTML і CSS. Наступні: Nginx, Docker, CI/CD
               </p>
             </div>
-            <div class="item">
+            <div>
               <h3>Також маю досвід</h3>
               <p>C#, VirtualBox, діагностика й ремонт обладнання</p>
             </div>
           </div>
         </section>
 
-        <section>
-          <h2>Освіта</h2>
-          <div class="content">
-            <article class="item">
+        <section class="block" id="education">
+          <h2>Освіта і мови</h2>
+          <div class="cols three">
+            <div>
               <h3>Національний Транспортний Університет</h3>
               <p>
-                Програмування, Інженерія Програмного Забеспечення. Випуск
-                у 2027 році.
+                Програмування, Інженерія Програмного Забезпечення. Випуск у 2027
+                році.
               </p>
-            </article>
-            <article class="item">
+            </div>
+            <div>
               <h3>Самостійне навчання</h3>
               <p>
                 Курси Linux і Python, практика за планом DevOps на власних
                 серверах.
               </p>
-            </article>
-          </div>
-        </section>
-
-        <section>
-          <h2>Мови</h2>
-          <div class="content">
-            <p>
-              Українська: рідна<br />Англійська:
-              B1 (на рівні читання технічної документації)
-            </p>
-          </div>
-        </section>
-
-        <section>
-          <h2>Яку роботу шукаю</h2>
-          <div class="content">
-            <p>
-              Junior DevOps або системний адміністратор.
-              Київ, офіс або віддалено
-            </p>
+            </div>
+            <div>
+              <h3>Мови</h3>
+              <p>
+                Українська: рідна<br />Англійська: B1 (на рівні читання
+                технічної документації)
+              </p>
+            </div>
           </div>
         </section>
       </main>
+
+      <footer class="contacts" id="contacts">
+        <h2>Є робота для мене? Напишіть</h2>
+        <ul>
+          <li>
+            <a class="arrow" href="mailto:dimahett@gmail.com"
+              >dimahett@gmail.com</a
+            >
+          </li>
+          <li><a class="arrow" href="https://t.me/Dimaonim">Telegram</a></li>
+          <li>
+            <a class="arrow" href="https://github.com/nexxuya">GitHub</a>
+          </li>
+        </ul>
+      </footer>
     </div>
-
-    <script>
-      // Кнопка вмикає і вимикає світло в будинку
-      const house = document.getElementById('house');
-      const message = document.getElementById('message');
-      const button = document.getElementById('power');
-
-      button.onclick = function () {
-        const isDark = house.classList.toggle('dark');
-        message.textContent = isDark ? '🔌 Світла немає' : '💡 Світло є';
-        button.textContent = isDark ? 'Увімкнути світло' : 'Вимкнути світло';
-      };
-    </script>
   </body>
 </html>
