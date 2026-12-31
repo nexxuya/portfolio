@@ -13,6 +13,35 @@ function toggleLight() {
 button.onclick = toggleLight;
 document.querySelector('.orb').onclick = toggleLight;
 
+// Поява блоків під час прокрутки. Самі рухи описані у style.css
+function startReveal() {
+  const blocks = document.querySelectorAll(
+    '.house, .story, .stats, .block > h2, .note, .cols > *, .certs li, .contacts'
+  );
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove('wait');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -40px' });
+
+  blocks.forEach(function (block) {
+    // Сусідні колонки з'являються по черзі. Рядки сертифікатів і так ідуть один за одним
+    if (block.matches('.cols > *')) {
+      block.style.setProperty('--i', [...block.parentElement.children].indexOf(block) % 3);
+    }
+    block.classList.add('reveal', 'wait');
+    observer.observe(block);
+  });
+
+  document.querySelectorAll('.pills li').forEach(function (pill, i) {
+    pill.style.setProperty('--i', i);
+  });
+}
+
+startReveal();
+
 // Скляна куля на першому екрані. Цей код виконує відеокарта (WebGL)
 const vertexCode = `
   attribute vec2 p;
@@ -24,10 +53,13 @@ const fragmentCode = `
   uniform vec2 size;
   uniform float time;
   uniform float light; // 1 = світло є, 0 = немає
+  uniform float turn;  // поворот від прокрутки
 
   // Відстань до поверхні: куля, злегка зім'ята хвилями
   float shape(vec3 p) {
     float t = time * 0.35;
+    float c = cos(turn), s = sin(turn);
+    p.xz = mat2(c, -s, s, c) * p.xz;
     float wave = sin(p.x * 2.3 + t) * sin(p.y * 2.0 - t * 0.8 + 1.0) * sin(p.z * 2.1 + t * 0.6 + 0.8);
     float fold = sin(p.x * 1.6 - p.y * 2.4 + t * 0.7);
     return (length(p * vec3(0.94, 1.04, 1.0)) - 1.0 - wave * 0.2 - fold * 0.07) * 0.7;
@@ -131,30 +163,46 @@ function startOrb() {
   const sizeAt = gl.getUniformLocation(program, 'size');
   const timeAt = gl.getUniformLocation(program, 'time');
   const lightAt = gl.getUniformLocation(program, 'light');
+  const turnAt = gl.getUniformLocation(program, 'turn');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-  let light = 1;
+  let light = 0;
   let time = 4;
+  let age = 0; // секунди від першого кадру
+  let turn = 0;
   let last = 0;
   let visible = false;
   let frame = 0;
+
+  // Лампа під час відкриття: блимнула, пригасла, розгорілася
+  function lamp(t) {
+    if (t < 0.2) return 0;
+    if (t < 0.3) return 0.55;
+    if (t < 0.5) return 0.12;
+    return 1;
+  }
 
   function draw(now) {
     frame = 0;
     const step = last ? Math.min((now - last) / 1000, 0.05) : 0;
     last = now;
-    const target = document.body.classList.contains('dark') ? 0 : 1;
+    const target = document.body.classList.contains('dark') ? 0 : calm.matches ? 1 : lamp(age);
 
     if (calm.matches) {
       light = target;
+      turn = 0;
     } else {
       time += step;
-      light += (target - light) * Math.min(step * 5, 1);
+      age += step;
+      // Під час спалаху світло реагує швидше, потім плавно
+      light += (target - light) * Math.min(step * (age < 0.5 ? 16 : 5), 1);
+      turn += ((scrollY / innerHeight) * 1.6 - turn) * Math.min(step * 6, 1);
     }
 
     gl.uniform2f(sizeAt, canvas.width, canvas.height);
     gl.uniform1f(timeAt, time);
     gl.uniform1f(lightAt, light);
+    gl.uniform1f(turnAt, turn);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     if (visible && !calm.matches) redraw();
