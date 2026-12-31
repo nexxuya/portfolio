@@ -252,13 +252,13 @@ nav a:hover {
 }
 
 .pills {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  display: flex;
   gap: 16px;
   padding: 0;
   list-style: none;
 }
 .pills li {
+  flex: 1 0 auto;
   padding: 9px 16px;
   border: 1px solid #6a686b;
   border-radius: 99px;
@@ -359,6 +359,31 @@ nav a:hover {
   color: #cbc8c6;
 }
 
+/* Сертифікати: назва, рік, опис і посилання в одному рядку */
+.note {
+  margin-top: 12px;
+  color: var(--muted);
+}
+.certs {
+  margin-top: 36px;
+  padding: 0;
+  list-style: none;
+}
+.certs li {
+  display: grid;
+  grid-template-columns: 1.1fr 60px 1.6fr auto;
+  gap: 8px 32px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.certs p {
+  color: #cbc8c6;
+}
+.year {
+  color: var(--muted);
+}
+
 .contacts {
   display: flex;
   flex-wrap: wrap;
@@ -456,7 +481,6 @@ nav a:hover {
     text-align: left;
   }
   .pills {
-    display: flex;
     flex-wrap: wrap;
     gap: 10px;
   }
@@ -473,6 +497,14 @@ nav a:hover {
   }
   .stats {
     gap: 20px;
+  }
+  .certs li {
+    grid-template-columns: 1fr auto;
+  }
+  .certs p,
+  .certs .arrow {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 }
 
@@ -588,8 +620,23 @@ nav a:hover {
     break-inside: avoid;
   }
   .cols p,
-  .cols li {
+  .cols li,
+  .certs p {
     color: #000;
+  }
+  .certs {
+    margin-top: 10px;
+  }
+  .certs li {
+    grid-template-columns: 1fr 40px 1.7fr auto;
+    gap: 4px 16px;
+    padding: 5px 0;
+    break-inside: avoid;
+  }
+  .certs p,
+  .certs .arrow {
+    grid-column: auto;
+    padding: 0;
   }
   .contacts {
     padding: 12px 0 0;
